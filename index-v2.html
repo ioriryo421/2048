@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2048 進階合成遊戲</title>
+  <title>2048 經典合成遊戲</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,7 +15,7 @@
       background-color: #faf8ef;
       color: #776e65;
       margin: 0;
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -28,10 +28,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     h1 {
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 800;
       margin: 0;
       color: #776e65;
@@ -59,63 +59,13 @@
       font-weight: bold;
       margin-top: 2px;
     }
-
-    /* 玩家設定與音效控制列 */
-    .profile-bar {
-      width: 100%;
-      max-width: 440px;
-      background: #eee4da;
-      padding: 8px 12px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-    .player-input-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: bold;
-    }
-    .player-input-group input {
-      width: 120px;
-      padding: 5px 8px;
-      font-size: 14px;
-      border: 1px solid #bbada0;
-      border-radius: 6px;
-      background: #fff;
-      color: #776e65;
-      font-weight: bold;
-      user-select: text;
-    }
-    .icon-btns {
-      display: flex;
-      gap: 6px;
-    }
-    button.mini-btn {
-      background: #bbada0;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.mini-btn.active {
-      background: #8f7a66;
-    }
-
     .sub-header {
       width: 100%;
       max-width: 440px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       gap: 10px;
     }
     .subtitle {
@@ -133,7 +83,7 @@
       color: #f9f6f2;
       border: none;
       border-radius: 6px;
-      padding: 9px 14px;
+      padding: 10px 14px;
       font-size: 14px;
       font-weight: bold;
       cursor: pointer;
@@ -146,7 +96,6 @@
       background: #cdc1b4;
       cursor: not-allowed;
     }
-
     .game-container {
       position: relative;
       width: 100%;
@@ -220,110 +169,33 @@
       display: flex;
     }
     .overlay.win {
-      background: rgba(237, 194, 46, 0.9);
+      background: rgba(237, 194, 46, 0.88);
       color: #f9f6f2;
     }
     .overlay.gameover {
-      background: rgba(238, 228, 218, 0.92);
+      background: rgba(238, 228, 218, 0.88);
       color: #776e65;
     }
     .overlay h2 {
-      font-size: 32px;
+      font-size: 36px;
       margin: 0 0 10px;
     }
     .overlay p {
       font-size: 16px;
       font-weight: bold;
-      margin: 0 0 18px;
-      line-height: 1.5;
+      margin: 0 0 20px;
     }
     .overlay-btns {
       display: flex;
       gap: 12px;
     }
-
-    /* 排行榜區塊 */
-    .leaderboard-box {
-      width: 100%;
-      max-width: 440px;
-      background: #fff;
-      border: 1px solid #e0d6cc;
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-top: 14px;
-    }
-    .leaderboard-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .leaderboard-header h3 {
-      margin: 0;
-      font-size: 16px;
-      color: #776e65;
-    }
-    .clear-rank-btn {
-      background: none;
-      border: none;
-      color: #a39489;
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-    .rank-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .rank-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 4px;
-      border-bottom: 1px solid #f2ece4;
-      font-size: 14px;
-    }
-    .rank-item:last-child {
-      border-bottom: none;
-    }
-    .rank-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .rank-badge {
-      display: inline-block;
-      width: 22px;
-      height: 22px;
-      line-height: 22px;
-      text-align: center;
-      border-radius: 50%;
-      font-size: 12px;
-      font-weight: bold;
-      background: #eee4da;
-      color: #776e65;
-    }
-    .rank-1 { background: #edc22e; color: #fff; }
-    .rank-2 { background: #b0bec5; color: #fff; }
-    .rank-3 { background: #d7a176; color: #fff; }
-    .rank-meta {
-      font-size: 12px;
-      color: #a39489;
-      margin-left: 6px;
-    }
-    .rank-score {
-      font-weight: 800;
-      color: #8f7a66;
-    }
-
     .instructions {
       width: 100%;
       max-width: 440px;
-      margin-top: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #8f7a66;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #776e65;
     }
   </style>
 </head>
@@ -343,21 +215,10 @@
     </div>
   </div>
 
-  <!-- 玩家名稱與音效開關 -->
-  <div class="profile-bar">
-    <div class="player-input-group">
-      <span>玩家名稱：</span>
-      <input type="text" id="player-name" maxlength="12" placeholder="輸入名稱" onchange="savePlayerName()" />
-    </div>
-    <div class="icon-btns">
-      <button class="mini-btn active" id="sound-btn" onclick="toggleSound()">🔊 音效：開</button>
-    </div>
-  </div>
-
   <div class="sub-header">
-    <p class="subtitle">合併相同數字，挑戰合成 <strong>2048</strong>！</p>
+    <p class="subtitle">合併相同數字方塊，挑戰合成 <strong>2048</strong>！</p>
     <div class="btn-group">
-      <button class="action-btn" id="undo-btn" onclick="undo()" disabled>復原上一步</button>
+      <button class="action-btn" id="undo-btn" onclick="undo()" disabled>復原</button>
       <button class="action-btn" onclick="initGame()">開新局</button>
     </div>
   </div>
@@ -368,228 +229,46 @@
     <!-- 達成 2048 過關提示 -->
     <div class="overlay win" id="win-overlay">
       <h2>🎉 恭喜達成 2048！</h2>
-      <p id="win-score-text"></p>
+      <p id="win-score-text">目前總分：0</p>
       <div class="overlay-btns">
         <button class="action-btn" onclick="continueGame()">繼續挑戰無盡模式</button>
-        <button class="action-btn" onclick="initGame()">結束並紀錄分數</button>
+        <button class="action-btn" onclick="initGame()">重新開局</button>
       </div>
     </div>
 
     <!-- 無法移動結束畫面 -->
     <div class="overlay gameover" id="gameover-overlay">
       <h2>遊戲結束！</h2>
-      <p id="final-score-text"></p>
+      <p id="final-score-text">最終得分：0</p>
       <div class="overlay-btns">
         <button class="action-btn" onclick="initGame()">再玩一次</button>
       </div>
     </div>
   </div>
 
-  <!-- 本機最高分排行榜 -->
-  <div class="leaderboard-box">
-    <div class="leaderboard-header">
-      <h3>🏆 本機最高分排行榜（前 5 名）</h3>
-      <button class="clear-rank-btn" onclick="clearLeaderboard()">清除紀錄</button>
-    </div>
-    <ul class="rank-list" id="rank-list"></ul>
-  </div>
-
   <div class="instructions">
-    <strong>操作說明：</strong>電腦請使用鍵盤 <strong>方向鍵（↑ ↓ ← →）</strong> 或 <strong>W A S D</strong>；手機請直接在棋盤上<strong>上下左右滑動</strong>。
+    <strong>操作說明：</strong>電腦請使用鍵盤 <strong>方向鍵（↑ ↓ ← →）</strong> 或 <strong>W A S D</strong>；手機與平板請直接在棋盤上<strong>上下左右滑動</strong>。
   </div>
 
   <script>
-    const STORAGE_KEY = "game_2048_advanced_v1";
-    let appData = {
-      playerName: "玩家1",
-      soundEnabled: true,
-      bestScore: 0,
-      leaderboard: [] // [{ name, score, maxTile, date }]
-    };
-
+    const BEST_SCORE_KEY = "game_2048_best_score_v1";
     let board = [];
     let score = 0;
+    let bestScore = parseInt(localStorage.getItem(BEST_SCORE_KEY)) || 0;
     let hasWon = false;
     let keepPlaying = false;
     let prevState = null;
     let newlySpawned = null;
-    let scoreRecordedThisRound = false;
 
-    // Web Audio API 合成音效引擎（零外部音檔依賴）
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
+    document.getElementById("best-score").textContent = bestScore;
 
-    function playTone(freq, duration, type = "sine", volume = 0.12, delay = 0) {
-      if (!appData.soundEnabled) return;
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(volume, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + duration);
-    }
-
-    function playSound(eventType, maxMergedVal = 2) {
-      if (!appData.soundEnabled) return;
-      if (eventType === "move") {
-        playTone(220, 0.06, "triangle", 0.08);
-      } else if (eventType === "merge") {
-        // 合併數值越高音調越清亮
-        const step = Math.min(Math.log2(maxMergedVal), 12);
-        const baseFreq = 260 + step * 45;
-        playTone(baseFreq, 0.12, "sine", 0.15, 0);
-        playTone(baseFreq * 1.25, 0.14, "sine", 0.1, 0.05);
-      } else if (eventType === "win") {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-          playTone(f, 0.25, "triangle", 0.16, idx * 0.1);
-        });
-      } else if (eventType === "gameover") {
-        [330, 293.66, 261.63, 220].forEach((f, idx) => {
-          playTone(f, 0.24, "sawtooth", 0.09, idx * 0.13);
-        });
-      }
-    }
-
-    // 載入與儲存本機資料
-    function loadAppData() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved) {
-          appData = {
-            playerName: saved.playerName || "玩家1",
-            soundEnabled: saved.soundEnabled !== undefined ? saved.soundEnabled : true,
-            bestScore: saved.bestScore || 0,
-            leaderboard: Array.isArray(saved.leaderboard) ? saved.leaderboard : []
-          };
-        }
-      } catch (e) {}
-      document.getElementById("player-name").value = appData.playerName;
-      document.getElementById("best-score").textContent = appData.bestScore;
-      updateSoundBtnUI();
-      renderLeaderboard();
-    }
-
-    function saveAppData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-    }
-
-    function savePlayerName() {
-      const val = document.getElementById("player-name").value.trim();
-      appData.playerName = val || "玩家1";
-      document.getElementById("player-name").value = appData.playerName;
-      saveAppData();
-    }
-
-    function toggleSound() {
-      appData.soundEnabled = !appData.soundEnabled;
-      updateSoundBtnUI();
-      saveAppData();
-      if (appData.soundEnabled) playSound("merge", 8);
-    }
-
-    function updateSoundBtnUI() {
-      const btn = document.getElementById("sound-btn");
-      if (appData.soundEnabled) {
-        btn.textContent = "🔊 音效：開";
-        btn.classList.add("active");
-      } else {
-        btn.textContent = "🔇 音效：關";
-        btn.classList.remove("active");
-      }
-    }
-
-    // 排行榜寫入與渲染
-    function recordScoreToLeaderboard() {
-      if (scoreRecordedThisRound || score <= 0) return;
-      scoreRecordedThisRound = true;
-      savePlayerName();
-
-      let maxTile = 0;
-      for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 4; c++) {
-          if (board[r][c] > maxTile) maxTile = board[r][c];
-        }
-      }
-
-      const now = new Date();
-      const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
-
-      appData.leaderboard.push({
-        name: appData.playerName,
-        score: score,
-        maxTile: maxTile,
-        date: dateStr
-      });
-
-      appData.leaderboard.sort((a, b) => b.score - a.score);
-      appData.leaderboard = appData.leaderboard.slice(0, 5);
-      saveAppData();
-      renderLeaderboard();
-    }
-
-    function renderLeaderboard() {
-      const listEl = document.getElementById("rank-list");
-      if (appData.leaderboard.length === 0) {
-        listEl.innerHTML = `<li class="rank-item" style="color:#a39489; justify-content:center;">尚無對戰紀錄，快來挑戰第一名！</li>`;
-        return;
-      }
-      listEl.innerHTML = appData.leaderboard.map((item, idx) => {
-        const badgeClass = idx < 3 ? `rank-${idx + 1}` : "";
-        return `
-          <li class="rank-item">
-            <div class="rank-left">
-              <span class="rank-badge ${badgeClass}">${idx + 1}</span>
-              <strong>${escapeHtml(item.name)}</strong>
-              <span class="rank-meta">(最大 ${item.maxTile} · ${item.date})</span>
-            </div>
-            <div class="rank-score">${item.score.toLocaleString()} 分</div>
-          </li>
-        `;
-      }).join("");
-    }
-
-    function clearLeaderboard() {
-      if (confirm("確定要清除所有本機排行榜紀錄嗎？")) {
-        appData.leaderboard = [];
-        saveAppData();
-        renderLeaderboard();
-      }
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    // 遊戲流程初始化
     function initGame() {
-      // 若上一局有分數且尚未紀錄，開新局前自動寫入排行榜
-      if (score > 0 && !scoreRecordedThisRound) {
-        recordScoreToLeaderboard();
-      }
-
       board = Array.from({ length: 4 }, () => Array(4).fill(0));
       score = 0;
       hasWon = false;
       keepPlaying = false;
       prevState = null;
       newlySpawned = null;
-      scoreRecordedThisRound = false;
 
       document.getElementById("win-overlay").classList.remove("show");
       document.getElementById("gameover-overlay").classList.remove("show");
@@ -617,10 +296,10 @@
     function updateScore(add) {
       score += add;
       document.getElementById("score").textContent = score;
-      if (score > appData.bestScore) {
-        appData.bestScore = score;
-        document.getElementById("best-score").textContent = appData.bestScore;
-        saveAppData();
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem(BEST_SCORE_KEY, bestScore);
+        document.getElementById("best-score").textContent = bestScore;
       }
     }
 
@@ -644,22 +323,21 @@
       }
     }
 
+    // 單列向左壓縮與合併
     function slideAndMergeRow(row) {
       let arr = row.filter(v => v !== 0);
       let gained = 0;
-      let maxMerged = 0;
       for (let i = 0; i < arr.length - 1; i++) {
         if (arr[i] === arr[i + 1]) {
           arr[i] *= 2;
           gained += arr[i];
-          if (arr[i] > maxMerged) maxMerged = arr[i];
           arr[i + 1] = 0;
           i++;
         }
       }
       arr = arr.filter(v => v !== 0);
       while (arr.length < 4) arr.push(0);
-      return { row: arr, gained, maxMerged };
+      return { row: arr, gained };
     }
 
     function transpose(matrix) {
@@ -667,6 +345,7 @@
     }
 
     function move(direction) {
+      // 若提示遮罩正在顯示中則不移動
       if (document.getElementById("win-overlay").classList.contains("show") ||
           document.getElementById("gameover-overlay").classList.contains("show")) {
         return;
@@ -676,7 +355,6 @@
       const prevScore = score;
       let working = board.map(r => [...r]);
       let totalGained = 0;
-      let highestMerged = 0;
 
       if (direction === "up" || direction === "down") {
         working = transpose(working);
@@ -688,7 +366,6 @@
       working = working.map(row => {
         const res = slideAndMergeRow(row);
         totalGained += res.gained;
-        if (res.maxMerged > highestMerged) highestMerged = res.maxMerged;
         return res.row;
       });
 
@@ -699,6 +376,7 @@
         working = transpose(working);
       }
 
+      // 檢查盤面是否有實際變動
       const moved = working.some((row, r) => row.some((val, c) => val !== board[r][c]));
       if (!moved) return;
 
@@ -710,28 +388,17 @@
       spawnTile();
       render();
 
-      if (highestMerged > 0) {
-        playSound("merge", highestMerged);
-      } else {
-        playSound("move");
-      }
-
-      // 首次合成 2048
+      // 檢查是否首次達成 2048
       if (!hasWon && !keepPlaying && board.some(row => row.includes(2048))) {
         hasWon = true;
-        playSound("win");
-        document.getElementById("win-score-text").innerHTML =
-          `太厲害了，<strong>${escapeHtml(appData.playerName)}</strong>！<br>目前總分：<strong>${score}</strong> 分`;
+        document.getElementById("win-score-text").textContent = `目前總分：${score}`;
         setTimeout(() => document.getElementById("win-overlay").classList.add("show"), 180);
         return;
       }
 
-      // 遊戲結束判定
+      // 檢查是否無步可走
       if (isGameOver()) {
-        playSound("gameover");
-        recordScoreToLeaderboard();
-        document.getElementById("final-score-text").innerHTML =
-          `挑戰者：<strong>${escapeHtml(appData.playerName)}</strong><br>最終得分：<strong>${score}</strong> 分（已登錄排行榜）`;
+        document.getElementById("final-score-text").textContent = `最終得分：${score}`;
         setTimeout(() => document.getElementById("gameover-overlay").classList.add("show"), 220);
       }
     }
@@ -750,7 +417,6 @@
       document.getElementById("score").textContent = score;
       document.getElementById("undo-btn").disabled = true;
       document.getElementById("gameover-overlay").classList.remove("show");
-      playSound("move");
       render();
     }
 
@@ -765,9 +431,8 @@
       return true;
     }
 
-    // 鍵盤操作監聽（輸入玩家名稱時不攔截）
+    // 鍵盤操作監聽
     document.addEventListener("keydown", e => {
-      if (document.activeElement.id === "player-name") return;
       const keyMap = {
         ArrowUp: "up", w: "up", W: "up",
         ArrowDown: "down", s: "down", S: "down",
@@ -797,7 +462,7 @@
       touchStartX = 0;
       touchStartY = 0;
 
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return; // 忽略微小誤觸
       if (Math.abs(dx) > Math.abs(dy)) {
         move(dx > 0 ? "right" : "left");
       } else {
@@ -805,7 +470,6 @@
       }
     }, { passive: true });
 
-    loadAppData();
     initGame();
   </script>
 </body>
